@@ -1,0 +1,10 @@
+pub mod chat;
+pub mod config;
+pub mod i18n;
+pub mod instance;
+pub mod keys;
+pub mod net;
+pub mod pair;
+pub mod store;
+pub mod tray;
+pub mod ui;

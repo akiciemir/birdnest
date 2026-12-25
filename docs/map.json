@@ -1,0 +1,1352 @@
+{
+  "format": "graphify",
+  "version": 2,
+  "project": "BirdNest",
+  "note": "BirdNest'in haritası. Bir dosyayı açmadan önce buradan ne iş yaptığına bak.\n\nKatmanlar, yukarıdan aşağı; her biri yalnızca altındakileri bilir:\nui > pair ve net > chat > store > keys\n\nBir mesajın yolu: ui/chats/conversation (yazılır) > chat (şifrelenir, kuyruğa girer) > net/link (gider) > net/route (hangi yoldan) > karşıda chat/receive (kaydedilir, onaylanır).\n\nYeni özellik nereye girer:\n- Yeni bağlantı yolu (Tor, doğrudan, Bluetooth): net/route altında yeni dosya, net/route/mod.rs içinde kurulum.\n- Yeni mesaj kuralı: chat. Ağ koduna mesaj kuralı yazılmaz.\n- Diske yeni dosya: adı keys/mod.rs listesine girer, yoksa imha onu silmez.\n- Yeni metin: i18n/texts.rs, iki dilde.\n\nKurallar: bir dosya 15 KB'ı geçerse iki iş yapıp yapmadığına bakılır, yapıyorsa kendi adında klasöre bölünür. Dosya eklenince ya da silinince docs/map.json aynı commit'te güncellenir; tests/map.rs bunu denetler.",
+  "items": [
+    {
+      "id": "1",
+      "parentId": null,
+      "type": "folder",
+      "name": ".cargo",
+      "description": "cargo ayarları",
+      "status": "exists"
+    },
+    {
+      "id": "2",
+      "parentId": "1",
+      "type": "file",
+      "name": "config.toml",
+      "description": "OpenSSL derlemesi için eksik Perl modüllerinin yolu",
+      "status": "exists"
+    },
+    {
+      "id": "3",
+      "parentId": null,
+      "type": "folder",
+      "name": ".github",
+      "description": "GitHub iş akışları",
+      "status": "exists"
+    },
+    {
+      "id": "4",
+      "parentId": "3",
+      "type": "folder",
+      "name": "workflows",
+      "description": "GitHub iş akışları",
+      "status": "exists"
+    },
+    {
+      "id": "5",
+      "parentId": "4",
+      "type": "file",
+      "name": "ci.yml",
+      "description": "Her push'ta biçim, clippy, test ve yayın derlemesi; v etiketinde sürüm yayınlar",
+      "status": "exists"
+    },
+    {
+      "id": "6",
+      "parentId": null,
+      "type": "folder",
+      "name": "assets",
+      "description": "Simge ve yazı tipleri; programın içine gömülür",
+      "status": "exists"
+    },
+    {
+      "id": "7",
+      "parentId": "6",
+      "type": "folder",
+      "name": "fonts",
+      "description": "Alegreya Sans, rakamları düz rakama bağlı",
+      "status": "exists"
+    },
+    {
+      "id": "8",
+      "parentId": "7",
+      "type": "file",
+      "name": "AlegreyaSans-Bold.ttf",
+      "description": "Kalın yazı",
+      "status": "exists"
+    },
+    {
+      "id": "9",
+      "parentId": "7",
+      "type": "file",
+      "name": "AlegreyaSans-Regular.ttf",
+      "description": "Normal yazı",
+      "status": "exists"
+    },
+    {
+      "id": "10",
+      "parentId": "7",
+      "type": "file",
+      "name": "OFL.txt",
+      "description": "Yazı tipinin lisansı",
+      "status": "exists"
+    },
+    {
+      "id": "11",
+      "parentId": "6",
+      "type": "file",
+      "name": "birdnest.ico",
+      "description": "Exe ve tepsi simgesi, logodan üretilir",
+      "status": "exists"
+    },
+    {
+      "id": "12",
+      "parentId": "6",
+      "type": "file",
+      "name": "icon.png",
+      "description": "Pencere simgesi, logodan üretilir",
+      "status": "exists"
+    },
+    {
+      "id": "13",
+      "parentId": "6",
+      "type": "file",
+      "name": "logo.svg",
+      "description": "Simgenin aslı: yuvadaki yumurta",
+      "status": "exists"
+    },
+    {
+      "id": "14",
+      "parentId": null,
+      "type": "folder",
+      "name": "docs",
+      "description": "Harita ve ekran görüntüleri",
+      "status": "exists"
+    },
+    {
+      "id": "15",
+      "parentId": "14",
+      "type": "folder",
+      "name": "screenshots",
+      "description": "README görüntüleri",
+      "status": "exists"
+    },
+    {
+      "id": "16",
+      "parentId": "15",
+      "type": "file",
+      "name": "chat-en.png",
+      "description": "",
+      "status": "exists"
+    },
+    {
+      "id": "17",
+      "parentId": "15",
+      "type": "file",
+      "name": "chat-tr.png",
+      "description": "",
+      "status": "exists"
+    },
+    {
+      "id": "18",
+      "parentId": "15",
+      "type": "file",
+      "name": "locked-en.png",
+      "description": "",
+      "status": "exists"
+    },
+    {
+      "id": "19",
+      "parentId": "15",
+      "type": "file",
+      "name": "locked-tr.png",
+      "description": "",
+      "status": "exists"
+    },
+    {
+      "id": "20",
+      "parentId": "15",
+      "type": "file",
+      "name": "number-en.png",
+      "description": "",
+      "status": "exists"
+    },
+    {
+      "id": "21",
+      "parentId": "15",
+      "type": "file",
+      "name": "number-tr.png",
+      "description": "",
+      "status": "exists"
+    },
+    {
+      "id": "28",
+      "parentId": "14",
+      "type": "file",
+      "name": "map.json",
+      "description": "Bu harita. Graphify ile açılır; tests/map.rs güncel kaldığını denetler",
+      "status": "exists"
+    },
+    {
+      "id": "29",
+      "parentId": null,
+      "type": "folder",
+      "name": "src",
+      "description": "Programın kendisi. Alt katmanlar (keys, store, chat, net, pair) egui bilmez",
+      "status": "exists"
+    },
+    {
+      "id": "30",
+      "parentId": "29",
+      "type": "folder",
+      "name": "chat",
+      "description": "Mesaj kuralları: ne zaman gider, ne zaman silinir. Ağ yalnızca Frame taşır",
+      "status": "exists"
+    },
+    {
+      "id": "31",
+      "parentId": "30",
+      "type": "folder",
+      "name": "tests",
+      "description": "chat testleri",
+      "status": "exists"
+    },
+    {
+      "id": "32",
+      "parentId": "31",
+      "type": "file",
+      "name": "deletion.rs",
+      "description": "Silmenin bütün sıraları",
+      "status": "exists"
+    },
+    {
+      "id": "33",
+      "parentId": "31",
+      "type": "file",
+      "name": "delivery.rs",
+      "description": "Teslim, tekrar gelen mesaj, sınırlar",
+      "status": "exists"
+    },
+    {
+      "id": "34",
+      "parentId": "31",
+      "type": "file",
+      "name": "locked.rs",
+      "description": "Kilitli sohbete gelen mesaj",
+      "status": "exists"
+    },
+    {
+      "id": "148",
+      "parentId": "31",
+      "type": "file",
+      "name": "secret.rs",
+      "description": "Görülünce silinen mesaj ve 16 karakterlik sohbet şifresi",
+      "status": "exists"
+    },
+    {
+      "id": "35",
+      "parentId": "31",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "İki sahte cihaz",
+      "status": "exists"
+    },
+    {
+      "id": "36",
+      "parentId": "30",
+      "type": "file",
+      "name": "cipher.rs",
+      "description": "Mesaj gövdesini paketleme ve Olm ile şifreleme",
+      "status": "exists"
+    },
+    {
+      "id": "37",
+      "parentId": "30",
+      "type": "file",
+      "name": "delete.rs",
+      "description": "İki taraftan silme, kişi kaldırma, silinen kimlikleri hatırlama",
+      "status": "exists"
+    },
+    {
+      "id": "38",
+      "parentId": "30",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Frame, Message, State; gönderme ve okuma",
+      "status": "exists"
+    },
+    {
+      "id": "39",
+      "parentId": "30",
+      "type": "file",
+      "name": "outbox.rs",
+      "description": "Gönderilmeyi bekleyenler; yeni oturumda yeniden şifreleme",
+      "status": "exists"
+    },
+    {
+      "id": "40",
+      "parentId": "30",
+      "type": "file",
+      "name": "receive.rs",
+      "description": "Karşıdan gelen her Frame'e ne yapılır, ne zaman onay verilir",
+      "status": "exists"
+    },
+    {
+      "id": "41",
+      "parentId": "29",
+      "type": "folder",
+      "name": "i18n",
+      "description": "EN ve TR metinler",
+      "status": "exists"
+    },
+    {
+      "id": "42",
+      "parentId": "41",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Dil seçimi, ad arama ve sıralama",
+      "status": "exists"
+    },
+    {
+      "id": "43",
+      "parentId": "41",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "i18n testleri",
+      "status": "exists"
+    },
+    {
+      "id": "44",
+      "parentId": "41",
+      "type": "file",
+      "name": "texts.rs",
+      "description": "Bütün metinler, satır başına iki dil. Arayüz metni yalnızca burada",
+      "status": "exists"
+    },
+    {
+      "id": "45",
+      "parentId": "29",
+      "type": "folder",
+      "name": "keys",
+      "description": "Şifreden anahtara: yuvalar, imha, kurtarma. Diskteki keys.bin buranın",
+      "status": "exists"
+    },
+    {
+      "id": "46",
+      "parentId": "45",
+      "type": "file",
+      "name": "file.rs",
+      "description": "keys.bin: 4 hesap yuvası ve imha yuvası; şifre hangi yuvayı açıyor",
+      "status": "exists"
+    },
+    {
+      "id": "47",
+      "parentId": "45",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Ortak türler ve BirdNest'in yazdığı bütün dosyaların listesi (imha buna bakar)",
+      "status": "exists"
+    },
+    {
+      "id": "48",
+      "parentId": "45",
+      "type": "file",
+      "name": "password.rs",
+      "description": "Şifre kuralları (en az 12, benzerlik) ve Argon2id",
+      "status": "exists"
+    },
+    {
+      "id": "49",
+      "parentId": "45",
+      "type": "file",
+      "name": "seal.rs",
+      "description": "Bir anahtarla mühürleme ve açma (XChaCha20-Poly1305), rastgele sayı",
+      "status": "exists"
+    },
+    {
+      "id": "50",
+      "parentId": "45",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "keys testleri",
+      "status": "exists"
+    },
+    {
+      "id": "51",
+      "parentId": "45",
+      "type": "file",
+      "name": "wipe.rs",
+      "description": "İmha: önce anahtar, sonra bütün dosyalar; yarıda kalırsa tamamlar",
+      "status": "exists"
+    },
+    {
+      "id": "52",
+      "parentId": "45",
+      "type": "file",
+      "name": "words.rs",
+      "description": "24 kelime, kurtarma şifresiyle kimlik, kontrol sayısı",
+      "status": "exists"
+    },
+    {
+      "id": "53",
+      "parentId": "29",
+      "type": "folder",
+      "name": "net",
+      "description": "Bağlantılar. Hesaba kilitle erişir, arayüze NetEvent yollar",
+      "status": "exists"
+    },
+    {
+      "id": "54",
+      "parentId": "53",
+      "type": "folder",
+      "name": "frames",
+      "description": "frames testleri",
+      "status": "exists"
+    },
+    {
+      "id": "55",
+      "parentId": "54",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "Yarım ve fazla uzun kareler",
+      "status": "exists"
+    },
+    {
+      "id": "56",
+      "parentId": "53",
+      "type": "folder",
+      "name": "link",
+      "description": "link testleri",
+      "status": "exists"
+    },
+    {
+      "id": "57",
+      "parentId": "56",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "Okumayan karşı taraf birikme yaratamaz",
+      "status": "exists"
+    },
+    {
+      "id": "58",
+      "parentId": "53",
+      "type": "folder",
+      "name": "route",
+      "description": "Paketlerin hangi yoldan gittiğini bilen TEK yer. Yeni yol (Tor, doğrudan, Bluetooth) buraya bir dosya olarak girer",
+      "status": "exists"
+    },
+    {
+      "id": "59",
+      "parentId": "58",
+      "type": "folder",
+      "name": "local",
+      "description": "local testleri",
+      "status": "exists"
+    },
+    {
+      "id": "60",
+      "parentId": "59",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "Hangi adresler yerel sayılır",
+      "status": "exists"
+    },
+    {
+      "id": "61",
+      "parentId": "58",
+      "type": "file",
+      "name": "local.rs",
+      "description": "Yerel ağ (mDNS); yerel olmayan adresleri eler",
+      "status": "exists"
+    },
+    {
+      "id": "62",
+      "parentId": "58",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "iroh uç noktasını seçilen yollarla kurar",
+      "status": "exists"
+    },
+    {
+      "id": "63",
+      "parentId": "53",
+      "type": "file",
+      "name": "frames.rs",
+      "description": "Frame'lerin bayt hâli ve gidenler kuyruğu, boy sınırları",
+      "status": "exists"
+    },
+    {
+      "id": "64",
+      "parentId": "53",
+      "type": "file",
+      "name": "link.rs",
+      "description": "Tek bağlantı: selamlaşma, mesaj alışverişi",
+      "status": "exists"
+    },
+    {
+      "id": "65",
+      "parentId": "53",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Net: arayüzün gördüğü tek yüz; olaylar, komutlar, kapanış kodları",
+      "status": "exists"
+    },
+    {
+      "id": "66",
+      "parentId": "53",
+      "type": "file",
+      "name": "network.rs",
+      "description": "Ağ iş parçacığının döngüsü: kimi ara, kim bağlı, hangi bağlantı kalır",
+      "status": "exists"
+    },
+    {
+      "id": "67",
+      "parentId": "29",
+      "type": "folder",
+      "name": "pair",
+      "description": "Kişi ekleme: yakındakiler, kısa sayı, Olm oturumunun kurulması",
+      "status": "exists"
+    },
+    {
+      "id": "68",
+      "parentId": "67",
+      "type": "file",
+      "name": "handshake.rs",
+      "description": "Taahhütlü kısa sayı ve anahtar değişimi, iki tarafın adımları",
+      "status": "exists"
+    },
+    {
+      "id": "69",
+      "parentId": "67",
+      "type": "file",
+      "name": "line.rs",
+      "description": "Eşleşme bağlantısında adım söyleme ve duyma",
+      "status": "exists"
+    },
+    {
+      "id": "70",
+      "parentId": "67",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Ekran açıkken yaşayan Pairing; kim aranıyor, kim arıyor",
+      "status": "exists"
+    },
+    {
+      "id": "71",
+      "parentId": "67",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "pair testleri",
+      "status": "exists"
+    },
+    {
+      "id": "72",
+      "parentId": "29",
+      "type": "folder",
+      "name": "store",
+      "description": "Hesabın şifreli veritabanı (SQLCipher)",
+      "status": "exists"
+    },
+    {
+      "id": "73",
+      "parentId": "72",
+      "type": "file",
+      "name": "contacts.rs",
+      "description": "Kişi listesi, kişi ekleme ve yeniden ekleme",
+      "status": "exists"
+    },
+    {
+      "id": "74",
+      "parentId": "72",
+      "type": "file",
+      "name": "file.rs",
+      "description": "Tablolar, N.db dosyaları, bağlantı kurma, boş yuva bulma",
+      "status": "exists"
+    },
+    {
+      "id": "75",
+      "parentId": "72",
+      "type": "file",
+      "name": "locks.rs",
+      "description": "Güvenli hesapta sohbet şifresi: kilitleme, açma, kayıt mühürleme",
+      "status": "exists"
+    },
+    {
+      "id": "76",
+      "parentId": "72",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Account: açık hesap; oluşturma ve açma",
+      "status": "exists"
+    },
+    {
+      "id": "77",
+      "parentId": "72",
+      "type": "file",
+      "name": "session.rs",
+      "description": "Kişi başına Olm oturumunu okuma ve yazma",
+      "status": "exists"
+    },
+    {
+      "id": "78",
+      "parentId": "72",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "store testleri",
+      "status": "exists"
+    },
+    {
+      "id": "79",
+      "parentId": "29",
+      "type": "folder",
+      "name": "ui",
+      "description": "egui arayüzü",
+      "status": "exists"
+    },
+    {
+      "id": "80",
+      "parentId": "79",
+      "type": "folder",
+      "name": "chats",
+      "description": "Açık hesap",
+      "status": "exists"
+    },
+    {
+      "id": "81",
+      "parentId": "80",
+      "type": "file",
+      "name": "bubble.rs",
+      "description": "Tek mesaj balonu",
+      "status": "exists"
+    },
+    {
+      "id": "82",
+      "parentId": "80",
+      "type": "file",
+      "name": "chat.rs",
+      "description": "Seçili sohbet: başlık, menü, kilit ekranı, silme sorusu",
+      "status": "exists"
+    },
+    {
+      "id": "83",
+      "parentId": "80",
+      "type": "file",
+      "name": "conversation.rs",
+      "description": "Mesajların listesi ve yazma kutusu",
+      "status": "exists"
+    },
+    {
+      "id": "84",
+      "parentId": "80",
+      "type": "file",
+      "name": "list.rs",
+      "description": "Soldaki kişi listesi ve arama",
+      "status": "exists"
+    },
+    {
+      "id": "149",
+      "parentId": "80",
+      "type": "file",
+      "name": "opened.rs",
+      "description": "Okunmakta olan gizli mesaj: bellekte tutulur, 30 saniyede kaybolur",
+      "status": "exists"
+    },
+    {
+      "id": "85",
+      "parentId": "80",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Open: açık hesabın durumu, ağ olayları, ekran seçimi",
+      "status": "exists"
+    },
+    {
+      "id": "86",
+      "parentId": "79",
+      "type": "folder",
+      "name": "setup",
+      "description": "Kurulum adımları ve ikinci hesap",
+      "status": "exists"
+    },
+    {
+      "id": "87",
+      "parentId": "86",
+      "type": "file",
+      "name": "account.rs",
+      "description": "Hesabı diske yazar",
+      "status": "exists"
+    },
+    {
+      "id": "88",
+      "parentId": "86",
+      "type": "file",
+      "name": "content.rs",
+      "description": "Her adımın içeriği",
+      "status": "exists"
+    },
+    {
+      "id": "89",
+      "parentId": "86",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Adımların sırası, düğmeler, denetim",
+      "status": "exists"
+    },
+    {
+      "id": "90",
+      "parentId": "79",
+      "type": "folder",
+      "name": "theme",
+      "description": "Görünüm: renkler, ölçüler, simgeler",
+      "status": "exists"
+    },
+    {
+      "id": "91",
+      "parentId": "90",
+      "type": "folder",
+      "name": "egg",
+      "description": "egg testleri",
+      "status": "exists"
+    },
+    {
+      "id": "92",
+      "parentId": "91",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "Benekler yumurtanın içinde kalır",
+      "status": "exists"
+    },
+    {
+      "id": "93",
+      "parentId": "90",
+      "type": "file",
+      "name": "egg.rs",
+      "description": "Kişinin anahtarından çıkan benekli yumurta",
+      "status": "exists"
+    },
+    {
+      "id": "94",
+      "parentId": "90",
+      "type": "file",
+      "name": "field.rs",
+      "description": "Yazı kutusu",
+      "status": "exists"
+    },
+    {
+      "id": "95",
+      "parentId": "90",
+      "type": "file",
+      "name": "icon.rs",
+      "description": "Kilit, ayar ve menü simgeleri",
+      "status": "exists"
+    },
+    {
+      "id": "96",
+      "parentId": "90",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Renkler, yazı tipleri, düğmeler",
+      "status": "exists"
+    },
+    {
+      "id": "97",
+      "parentId": "79",
+      "type": "file",
+      "name": "actions.rs",
+      "description": "Ekranların istediği işler: kilitle, şifre değiştir, hesap ekle",
+      "status": "exists"
+    },
+    {
+      "id": "98",
+      "parentId": "79",
+      "type": "file",
+      "name": "form.rs",
+      "description": "Şifre alanları ve ortak form parçaları",
+      "status": "exists"
+    },
+    {
+      "id": "99",
+      "parentId": "79",
+      "type": "file",
+      "name": "login.rs",
+      "description": "Giriş ekranı, açılışta ne gösterileceği, dosya sorunları",
+      "status": "exists"
+    },
+    {
+      "id": "100",
+      "parentId": "79",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "App: hangi ekrandayız; her kare tick ve frame",
+      "status": "exists"
+    },
+    {
+      "id": "102",
+      "parentId": "79",
+      "type": "file",
+      "name": "settings.rs",
+      "description": "Ayarlar ve şifre değiştirme",
+      "status": "exists"
+    },
+    {
+      "id": "103",
+      "parentId": "79",
+      "type": "file",
+      "name": "when.rs",
+      "description": "Saat ve gün yazıları",
+      "status": "exists"
+    },
+    {
+      "id": "104",
+      "parentId": "79",
+      "type": "file",
+      "name": "window.rs",
+      "description": "Pencere kapanınca tepsi, menü seçimleri, pencere boyu",
+      "status": "exists"
+    },
+    {
+      "id": "105",
+      "parentId": "29",
+      "type": "file",
+      "name": "config.rs",
+      "description": "Şifresiz ayarlar: dil, renk, pencere boyu; veri klasörünün yeri",
+      "status": "exists"
+    },
+    {
+      "id": "106",
+      "parentId": "29",
+      "type": "file",
+      "name": "instance.rs",
+      "description": "İkinci kez açılınca ilk pencereyi öne getirir",
+      "status": "exists"
+    },
+    {
+      "id": "107",
+      "parentId": "29",
+      "type": "file",
+      "name": "lib.rs",
+      "description": "Modül listesi",
+      "status": "exists"
+    },
+    {
+      "id": "108",
+      "parentId": "29",
+      "type": "file",
+      "name": "main.rs",
+      "description": "Pencereyi, tepsiyi ve tek kopya denetimini başlatır",
+      "status": "exists"
+    },
+    {
+      "id": "109",
+      "parentId": "29",
+      "type": "file",
+      "name": "tray.rs",
+      "description": "Tepsi simgesi, menüsü ve yalnızca \"Yeni mesaj\" diyen bildirim",
+      "status": "exists"
+    },
+    {
+      "id": "110",
+      "parentId": null,
+      "type": "folder",
+      "name": "tests",
+      "description": "Dışarıdan testler",
+      "status": "exists"
+    },
+    {
+      "id": "111",
+      "parentId": "110",
+      "type": "folder",
+      "name": "two_devices",
+      "description": "İki cihaz gerçek bağlantı üzerinden konuşur",
+      "status": "exists"
+    },
+    {
+      "id": "112",
+      "parentId": "111",
+      "type": "file",
+      "name": "connections.rs",
+      "description": "Yabancılar, bozuk kareler, çift bağlantı",
+      "status": "exists"
+    },
+    {
+      "id": "113",
+      "parentId": "111",
+      "type": "file",
+      "name": "delivery.rs",
+      "description": "Teslim, kopma, uyku sonrası, sıra",
+      "status": "exists"
+    },
+    {
+      "id": "114",
+      "parentId": "111",
+      "type": "file",
+      "name": "main.rs",
+      "description": "Cihaz ve elle konuşan karşı taraf yardımcıları",
+      "status": "exists"
+    },
+    {
+      "id": "115",
+      "parentId": "111",
+      "type": "file",
+      "name": "pairing.rs",
+      "description": "Kişi ekleme, araya giren, yeniden ekleme",
+      "status": "exists"
+    },
+    {
+      "id": "116",
+      "parentId": "110",
+      "type": "folder",
+      "name": "ui",
+      "description": "Arayüz testleri, pencere açmadan",
+      "status": "exists"
+    },
+    {
+      "id": "117",
+      "parentId": "116",
+      "type": "file",
+      "name": "chats.rs",
+      "description": "Yazışma, sohbet kilidi, silme, eşleşme",
+      "status": "exists"
+    },
+    {
+      "id": "118",
+      "parentId": "116",
+      "type": "file",
+      "name": "login.rs",
+      "description": "Giriş, imha, kilitleme",
+      "status": "exists"
+    },
+    {
+      "id": "119",
+      "parentId": "116",
+      "type": "file",
+      "name": "main.rs",
+      "description": "Sahte pencere ve arkadaş yardımcıları",
+      "status": "exists"
+    },
+    {
+      "id": "120",
+      "parentId": "116",
+      "type": "file",
+      "name": "screens.rs",
+      "description": "Ekran görüntüsü üretir (elle çalıştırılır)",
+      "status": "exists"
+    },
+    {
+      "id": "121",
+      "parentId": "116",
+      "type": "file",
+      "name": "settings.rs",
+      "description": "Ayarlar, şifre değiştirme, ikinci hesap",
+      "status": "exists"
+    },
+    {
+      "id": "122",
+      "parentId": "116",
+      "type": "file",
+      "name": "setup.rs",
+      "description": "Kurulum ve kurtarma",
+      "status": "exists"
+    },
+    {
+      "id": "123",
+      "parentId": "110",
+      "type": "file",
+      "name": "deps.rs",
+      "description": "Riskli bağımlılıklar: SQLCipher içeriği gizler, iroh sunucusuz bağlanır",
+      "status": "exists"
+    },
+    {
+      "id": "124",
+      "parentId": "110",
+      "type": "file",
+      "name": "map.rs",
+      "description": "Haritada eksik ya da ölü dosya kalmadığını denetler",
+      "status": "exists"
+    },
+    {
+      "id": "125",
+      "parentId": null,
+      "type": "file",
+      "name": ".gitattributes",
+      "description": "Satır sonu kuralları",
+      "status": "exists"
+    },
+    {
+      "id": "126",
+      "parentId": null,
+      "type": "file",
+      "name": ".gitignore",
+      "description": "Git'in görmezden geldikleri",
+      "status": "exists"
+    },
+    {
+      "id": "127",
+      "parentId": null,
+      "type": "file",
+      "name": "build.rs",
+      "description": "Simgeyi ve program adını exe'ye gömer",
+      "status": "exists"
+    },
+    {
+      "id": "128",
+      "parentId": null,
+      "type": "file",
+      "name": "Cargo.lock",
+      "description": "Bağımlılıkların kesin sürümleri",
+      "status": "exists"
+    },
+    {
+      "id": "129",
+      "parentId": null,
+      "type": "file",
+      "name": "Cargo.toml",
+      "description": "Bağımlılıklar ve derleme ayarları",
+      "status": "exists"
+    },
+    {
+      "id": "130",
+      "parentId": null,
+      "type": "file",
+      "name": "CONTRIBUTING.md",
+      "description": "Katkı kuralları",
+      "status": "exists"
+    },
+    {
+      "id": "132",
+      "parentId": null,
+      "type": "file",
+      "name": "install.ps1",
+      "description": "Son sürümü ya da kaynaktan derleneni kurar",
+      "status": "exists"
+    },
+    {
+      "id": "133",
+      "parentId": null,
+      "type": "file",
+      "name": "LICENSE.md",
+      "description": "GPL-3.0",
+      "status": "exists"
+    },
+    {
+      "id": "135",
+      "parentId": null,
+      "type": "file",
+      "name": "README.md",
+      "description": "Tanıtım ve kullanım (İngilizce)",
+      "status": "exists"
+    },
+    {
+      "id": "136",
+      "parentId": null,
+      "type": "file",
+      "name": "README.tr.md",
+      "description": "Tanıtım ve kullanım (Türkçe)",
+      "status": "exists"
+    },
+    {
+      "id": "137",
+      "parentId": null,
+      "type": "file",
+      "name": "uninstall.ps1",
+      "description": "Programı kaldırır, kullanıcı verisine dokunmaz",
+      "status": "exists"
+    },
+    {
+      "id": "138",
+      "parentId": "58",
+      "type": "folder",
+      "name": "stream",
+      "description": "stream testleri",
+      "status": "exists"
+    },
+    {
+      "id": "139",
+      "parentId": "58",
+      "type": "folder",
+      "name": "tor",
+      "description": "Tor yolu",
+      "status": "exists"
+    },
+    {
+      "id": "140",
+      "parentId": "58",
+      "type": "file",
+      "name": "stream.rs",
+      "description": "iroh paketlerini bayt akışından taşır; Tor ve Bluetooth bunun üstünde",
+      "status": "exists"
+    },
+    {
+      "id": "141",
+      "parentId": "138",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "Akış üzerinden gerçek iroh bağlantısı; IP adresi bilinmez",
+      "status": "exists"
+    },
+    {
+      "id": "142",
+      "parentId": "139",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Tor yolunun modül listesi",
+      "status": "exists"
+    },
+    {
+      "id": "143",
+      "parentId": "139",
+      "type": "file",
+      "name": "onion.rs",
+      "description": "Kimlikten ayrı Tor anahtarı ve .onion adresi",
+      "status": "exists"
+    },
+    {
+      "id": "144",
+      "parentId": "139",
+      "type": "file",
+      "name": "process.rs",
+      "description": "tor.exe'yi alt süreç olarak çalıştırır",
+      "status": "exists"
+    },
+    {
+      "id": "145",
+      "parentId": "139",
+      "type": "file",
+      "name": "control.rs",
+      "description": "Tor'un denetim bağlantısı",
+      "status": "exists"
+    },
+    {
+      "id": "146",
+      "parentId": "139",
+      "type": "file",
+      "name": "socks.rs",
+      "description": "SOCKS5 ile adrese bağlanma",
+      "status": "exists"
+    },
+    {
+      "id": "147",
+      "parentId": "139",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "tor testleri",
+      "status": "exists"
+    },
+    {
+      "id": "150",
+      "parentId": "58",
+      "type": "file",
+      "name": "carrier.rs",
+      "description": "Carrier: bir adrese akış açan her yolun ortak arayüzü; testler bellekte çalışanını koyar",
+      "status": "exists"
+    },
+    {
+      "id": "151",
+      "parentId": "58",
+      "type": "folder",
+      "name": "bluetooth",
+      "description": "Bluetooth yolu",
+      "status": "exists"
+    },
+    {
+      "id": "152",
+      "parentId": "151",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Bilgisayarın radyosu; soketleri iki iş parçacığıyla tokio'ya bağlar",
+      "status": "exists"
+    },
+    {
+      "id": "153",
+      "parentId": "151",
+      "type": "file",
+      "name": "socket.rs",
+      "description": "RFCOMM soketi: Windows çağrıları",
+      "status": "exists"
+    },
+    {
+      "id": "154",
+      "parentId": "45",
+      "type": "folder",
+      "name": "hello",
+      "description": "Gizli hesabın ikinci anahtarı: Windows Hello",
+      "status": "exists"
+    },
+    {
+      "id": "155",
+      "parentId": "154",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "N.hello dosyası, anahtarın Hello imzasıyla birleşmesi, kelimelerle yedek",
+      "status": "exists"
+    },
+    {
+      "id": "156",
+      "parentId": "154",
+      "type": "file",
+      "name": "windows.rs",
+      "description": "Gerçek Windows Hello çağrıları",
+      "status": "exists"
+    },
+    {
+      "id": "157",
+      "parentId": "154",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "Sahte Hello ile testler",
+      "status": "exists"
+    },
+    {
+      "id": "158",
+      "parentId": "58",
+      "type": "file",
+      "name": "far.rs",
+      "description": "Kendi uç noktası olan yol (Tor, Bluetooth): bağlanma, dinleme, yeniden başlatma",
+      "status": "exists"
+    },
+    {
+      "id": "159",
+      "parentId": "67",
+      "type": "file",
+      "name": "code.rs",
+      "description": "Uzaktan eklemek için kişi kodu: yazma ve okuma",
+      "status": "exists"
+    },
+    {
+      "id": "160",
+      "parentId": "67",
+      "type": "file",
+      "name": "far.rs",
+      "description": "Tor üzerinden kişi ekleme: kodu girilen kişiyi arama, başkasını geri çevirme",
+      "status": "exists"
+    },
+    {
+      "id": "161",
+      "parentId": "58",
+      "type": "folder",
+      "name": "far",
+      "description": "far testleri",
+      "status": "exists"
+    },
+    {
+      "id": "162",
+      "parentId": "161",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "Uzak yolun uç noktası hiçbir IP adresi bilmez",
+      "status": "exists"
+    },
+    {
+      "id": "163",
+      "parentId": "110",
+      "type": "folder",
+      "name": "common",
+      "description": "Testlerin ortak parçaları",
+      "status": "exists"
+    },
+    {
+      "id": "164",
+      "parentId": "163",
+      "type": "file",
+      "name": "cloud.rs",
+      "description": "Tor ağının bellekteki taklidi",
+      "status": "exists"
+    },
+    {
+      "id": "165",
+      "parentId": "111",
+      "type": "file",
+      "name": "far.rs",
+      "description": "Uzaktan yazışma, uzaktan ekleme, Tor kapalıyken bekleme",
+      "status": "exists"
+    },
+    {
+      "id": "166",
+      "parentId": "79",
+      "type": "folder",
+      "name": "pairing",
+      "description": "Kişi ekleme ekranı",
+      "status": "exists"
+    },
+    {
+      "id": "167",
+      "parentId": "166",
+      "type": "file",
+      "name": "mod.rs",
+      "description": "Adımlar ve her seçimin sonucu",
+      "status": "exists"
+    },
+    {
+      "id": "168",
+      "parentId": "166",
+      "type": "file",
+      "name": "list.rs",
+      "description": "Yakındakiler ve uzaktaki biri: kod kopyalama, kod yazma",
+      "status": "exists"
+    },
+    {
+      "id": "169",
+      "parentId": "166",
+      "type": "file",
+      "name": "steps.rs",
+      "description": "Bekleme, sayı karşılaştırma, sohbet şifresi",
+      "status": "exists"
+    },
+    {
+      "id": "170",
+      "parentId": "79",
+      "type": "file",
+      "name": "ways.rs",
+      "description": "Tor ve Bluetooth'un ekranlara bakan yüzü: seçim, durum",
+      "status": "exists"
+    },
+    {
+      "id": "171",
+      "parentId": "41",
+      "type": "file",
+      "name": "far.rs",
+      "description": "Uzak bağlantı metinleri",
+      "status": "exists"
+    },
+    {
+      "id": "172",
+      "parentId": "116",
+      "type": "file",
+      "name": "far.rs",
+      "description": "Kodla kişi ekleme, Tor'u kapatma",
+      "status": "exists"
+    },
+    {
+      "id": "1001",
+      "parentId": "41",
+      "type": "file",
+      "name": "secret.rs",
+      "description": "Gizli mod ve Windows Hello metinleri (t.secret)",
+      "status": "exists"
+    },
+    {
+      "id": "1002",
+      "parentId": "116",
+      "type": "file",
+      "name": "hello.rs",
+      "description": "Testlerde Windows Hello yerine geçen sahte",
+      "status": "exists"
+    },
+    {
+      "id": "1003",
+      "parentId": "116",
+      "type": "file",
+      "name": "secret.rs",
+      "description": "Gizli hesap: kurulum, Hello ile giriş, kurtarma kâğıdı, imha testleri",
+      "status": "exists"
+    },
+    {
+      "id": "1004",
+      "parentId": "111",
+      "type": "file",
+      "name": "tor.rs",
+      "description": "Gerçek Tor ağında elle çalıştırılan deneme",
+      "status": "exists"
+    },
+    {
+      "id": "1005",
+      "parentId": "79",
+      "type": "file",
+      "name": "tests.rs",
+      "description": "Giriş sürerken kilitleme",
+      "status": "exists"
+    }
+  ]
+}
